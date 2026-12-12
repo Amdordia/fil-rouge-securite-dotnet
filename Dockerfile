@@ -1,6 +1,6 @@
 # Image de l'API sécurisée : build multi-étapes, image finale « chiseled » (sans shell ni gestionnaire de paquets),
 # utilisateur non root. Épingler l'image par digest (@sha256:...) en production ; Dependabot la met à jour.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY securise/Api.csproj securise/packages.lock.json securise/
 RUN dotnet restore securise --locked-mode
