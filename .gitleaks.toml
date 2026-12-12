@@ -1,0 +1,7 @@
+# Règles par défaut de Gitleaks + exception documentée pour les secrets FICTIFS des tests.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Secrets fictifs utilisés uniquement par les tests automatisés"
+regexes = ['''secret-de-test-fictif-[0-9a-z-]+''']

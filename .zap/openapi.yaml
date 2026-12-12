@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info: { title: Fil rouge - API universitaire (environnement de test), version: "1.0" }
+servers:
+  - url: http://127.0.0.1:3001
+paths:
+  /api/login:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                login: { type: string, example: awa }
+                motDePasse: { type: string, example: Soleil-Bamako-2026 }
+      responses: { "200": { description: ok }, "401": { description: refus } }
+  /api/notes/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, example: 1 } }
+      responses: { "200": { description: ok }, "401": { description: non connecte }, "404": { description: introuvable } }
+  /api/paiements/webhook:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reference: { type: string, example: INS-001 }
+                montant: { type: integer, example: 50000 }
+      responses: { "200": { description: ok }, "401": { description: signature invalide } }
+  /api/logout:
+    post:
+      responses: { "204": { description: ok } }

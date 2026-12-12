@@ -1,0 +1,55 @@
+# Règles Semgrep « maison » : elles encodent les failles vues dans le cours (TP2, TP3)
+# pour qu'elles ne puissent plus revenir dans le code sans casser le pipeline.
+rules:
+  - id: fil-rouge-sql-concatenation
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Requête SQL construite par concaténation : injection SQL (TP2).
+      Passer la valeur en paramètre : db.Lire("... WHERE id = $id", ("$id", id)).
+    patterns:
+      - pattern: $DB.$METHODE("..." + $X, ...)
+      - metavariable-regex:
+          metavariable: $METHODE
+          regex: ^(Lire|Executer|ExecuteSqlRaw|FromSqlRaw|ExecuteReader)$
+
+  - id: fil-rouge-exception-renvoyee-au-client
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Le détail d'une exception (pile, requête SQL) est renvoyé au client.
+      Journaliser côté serveur et ne renvoyer qu'un identifiant de corrélation.
+    pattern-either:
+      - pattern: Results.Problem($E.ToString(), ...)
+      - pattern: $RESP.WriteAsync($E.ToString(), ...)
+      - pattern: Results.Problem($E.Message, ...)
+
+  - id: fil-rouge-mot-de-passe-journalise
+    languages: [csharp]
+    severity: ERROR
+    message: Un mot de passe ou un corps de requête est écrit dans les journaux.
+    pattern-either:
+      - pattern-regex: Log(Trace|Debug|Information|Warning|Error|Critical)\([^;]*(MotDePasse|Password|corps)
+      - pattern-regex: Log(Trace|Debug|Information|Warning|Error|Critical)\(\s*"[^"]*"\s*\+
+
+  - id: fil-rouge-cookie-sans-options
+    languages: [csharp]
+    severity: ERROR
+    message: Cookie créé sans options (HttpOnly, Secure, SameSite) (TP3).
+    pattern: $R.Cookies.Append($NOM, $VALEUR)
+
+  - id: fil-rouge-md5
+    languages: [csharp]
+    severity: WARNING
+    message: MD5 est inadapté aux mots de passe. Toléré uniquement pour vérifier un hash hérité avant migration (TP3).
+    pattern: MD5.HashData(...)
+
+  - id: fil-rouge-angular-bypass-sanitizer
+    languages: [typescript]
+    severity: ERROR
+    message: bypassSecurityTrust* désactive la protection XSS d'Angular (TP2).
+    patterns:
+      - pattern: $S.$BYPASS(...)
+      - metavariable-regex:
+          metavariable: $BYPASS
+          regex: ^bypassSecurityTrust(Html|Script|Style|Url|ResourceUrl)$
