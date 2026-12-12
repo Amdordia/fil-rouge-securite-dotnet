@@ -1,4 +1,10 @@
-# Fil rouge .NET / Angular
+# Fil rouge .NET / Angular — Sécurité logicielle (M2)
+
+[![devsecops](https://github.com/Amdordia/fil-rouge-securite-dotnet/actions/workflows/devsecops.yml/badge.svg)](https://github.com/Amdordia/fil-rouge-securite-dotnet/actions/workflows/devsecops.yml)
+
+Application de gestion universitaire **volontairement vulnérable** (`vulnerable/`) et sa version **corrigée** (`securise/`),
+avec les tests qui prouvent chaque correction et un pipeline DevSecOps (Gitleaks, Semgrep, tests, Trivy + SBOM, OWASP ZAP).
+Données et comptes entièrement fictifs.
 
 À exécuter en local uniquement. SDK .NET 10 (et Angular CLI pour la partie front).
 
