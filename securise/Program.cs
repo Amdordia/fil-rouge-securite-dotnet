@@ -61,6 +61,7 @@ app.Use(async (ctx, suite) =>
     h.ContentSecurityPolicy = "default-src 'none'; frame-ancestors 'none'";
     h.XFrameOptions = "DENY";
     h["Referrer-Policy"] = "no-referrer";
+    h["Cross-Origin-Resource-Policy"] = "same-origin";   // signalé par ZAP (règle 90004)
     h.CacheControl = "no-store";
     await suite(ctx);
 });
