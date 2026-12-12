@@ -1,0 +1,13 @@
+bin/
+obj/
+TestResults/
+*.db
+.env
+.vs/
+.vscode/
+*.user
+.zap/rapport-zap.*
+.zap/api.log
+gitleaks.sarif
+semgrep.sarif
+sbom.cdx.json
