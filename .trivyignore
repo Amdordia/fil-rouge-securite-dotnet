@@ -1,0 +1,8 @@
+# Exceptions Trivy : chacune est justifiée, datée et expire automatiquement.
+# Revue obligatoire à l'expiration : soit l'image de base est corrigée, soit l'exception est renouvelée par écrit.
+
+# libc6 2.39-0ubuntu8.12 (image mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled), corrigé en 8.13 chez Ubuntu,
+# pas encore reconstruit par Microsoft. Élévation de privilèges via les programmes AT_SECURE (setuid/setgid) :
+# non exploitable ici, l'image chiseled ne contient aucun binaire setuid ni shell et le processus tourne sans droits root ($APP_UID).
+# Accepté le 2026-12-12 ; Dependabot proposera la nouvelle image dès sa publication.
+CVE-2026-136270 exp:2027-01-15

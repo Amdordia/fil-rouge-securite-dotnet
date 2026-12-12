@@ -88,13 +88,14 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" fs /src \
             --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 \
-            --skip-dirs /src/vulnerable
+            --skip-dirs /src/vulnerable --ignorefile /src/.trivyignore
       - name: Construire l'image
         run: docker build -t "$IMAGE" -f Dockerfile .
       - name: Trivy — image
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" image "$IMAGE" \
-            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+          # .trivyignore : exceptions justifiées et datées (expiration automatique).
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/src" "$TRIVY_IMAGE" image "$IMAGE" \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --ignorefile /src/.trivyignore
       - name: SBOM CycloneDX de l'image
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" "$TRIVY_IMAGE" image "$IMAGE" \

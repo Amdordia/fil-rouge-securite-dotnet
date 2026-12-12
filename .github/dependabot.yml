@@ -7,6 +7,13 @@ updates:
   - package-ecosystem: nuget
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Le projet cible .NET 10 (LTS) : pas de saut de version majeure automatique, seulement les correctifs.
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
